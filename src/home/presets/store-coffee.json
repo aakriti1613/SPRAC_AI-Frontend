@@ -1,0 +1,189 @@
+{
+  "sparcVersion": 1,
+  "websiteType": "ecommerce",
+  "styleLevel": "amazing",
+  "industry": "inventory",
+  "brand": {
+    "name": "Ember & Bean",
+    "logoText": "EB"
+  },
+  "theme": {
+    "primary": "#b45309",
+    "mode": "light",
+    "radius": "lg",
+    "density": "comfortable",
+    "buttonSize": "md",
+    "font": "system"
+  },
+  "rooms": {
+    "enabled": [
+      "testimonials",
+      "faq",
+      "newsletter",
+      "cta-banner"
+    ]
+  },
+  "meta": {
+    "title": "Ember & Bean | Small-batch coffee roasters",
+    "description": "Freshly roasted single-origin coffee, brewing gear and subscriptions, shipped across India."
+  },
+  "sections": {
+    "hero": {
+      "eyebrow": "Small-batch roasters",
+      "title": "Coffee that tastes like where it grew",
+      "highlight": "grew",
+      "subtitle": "Single-origin beans roasted to order and shipped within 48 hours. Brew better mornings.",
+      "primaryCta": {
+        "label": "Shop beans",
+        "href": "#products"
+      },
+      "secondaryCta": {
+        "label": "See subscriptions",
+        "href": "#products"
+      }
+    },
+    "faq": {
+      "heading": "Good to know",
+      "items": [
+        {
+          "question": "How fresh is the coffee?",
+          "answer": "We roast after you order and ship within 48 hours."
+        },
+        {
+          "question": "Can I pause my subscription?",
+          "answer": "Yes, skip or pause any month from your account."
+        },
+        {
+          "question": "Do you ship across India?",
+          "answer": "Yes. Free shipping above ₹999."
+        }
+      ]
+    },
+    "testimonials": {
+      "heading": "What customers say",
+      "items": [
+        {
+          "quote": "Paste a real review from a customer here.",
+          "author": "Customer name",
+          "role": "Where they are from"
+        },
+        {
+          "quote": "Paste a real review from a customer here.",
+          "author": "Customer name",
+          "role": "Where they are from"
+        },
+        {
+          "quote": "Paste a real review from a customer here.",
+          "author": "Customer name",
+          "role": "Where they are from"
+        }
+      ]
+    },
+    "product-list": {
+      "heading": "Fresh from the roaster",
+      "subtitle": "Every bag is roasted after you order.",
+      "products": [
+        {
+          "id": "coorg-estate",
+          "name": "Coorg Estate (250g)",
+          "description": "Chocolate, toasted nuts and orange peel. Medium roast.",
+          "price": 549,
+          "compareAtPrice": 649,
+          "category": "Beans",
+          "badge": "Bestseller",
+          "image": "https://picsum.photos/seed/coorg/700/700",
+          "inStock": true
+        },
+        {
+          "id": "ethiopia-guji",
+          "name": "Ethiopia Guji (250g)",
+          "description": "Blueberry, jasmine and honey. Light roast.",
+          "price": 749,
+          "category": "Beans",
+          "badge": "New",
+          "image": "https://picsum.photos/seed/guji/700/700",
+          "inStock": true
+        },
+        {
+          "id": "monsoon-malabar",
+          "name": "Monsoon Malabar (250g)",
+          "description": "Deep, earthy and smooth. Dark roast.",
+          "price": 499,
+          "category": "Beans",
+          "image": "https://picsum.photos/seed/malabar/700/700",
+          "inStock": true
+        },
+        {
+          "id": "pour-over-set",
+          "name": "Pour-over starter set",
+          "description": "Ceramic dripper, 100 filters and a gooseneck kettle.",
+          "price": 2499,
+          "category": "Gear",
+          "badge": "Gift pick",
+          "image": "https://picsum.photos/seed/pourover/700/700",
+          "inStock": true
+        },
+        {
+          "id": "hand-grinder",
+          "name": "Hand grinder",
+          "description": "Steel burrs, 30 settings, fits in a bag.",
+          "price": 3299,
+          "compareAtPrice": 3799,
+          "category": "Gear",
+          "image": "https://picsum.photos/seed/grinder/700/700",
+          "inStock": true
+        },
+        {
+          "id": "monthly-box",
+          "name": "Monthly coffee box",
+          "description": "Two 250g bags picked by our roaster, every month. Skip anytime.",
+          "price": 1199,
+          "category": "Subscriptions",
+          "badge": "Save 15%",
+          "image": "https://picsum.photos/seed/coffeebox/700/700",
+          "inStock": true
+        }
+      ]
+    },
+    "newsletter": {
+      "heading": "Get 10% off your first bag",
+      "text": "Brew guides and new roasts, once a month."
+    },
+    "cta-banner": {
+      "title": "Try the Monthly coffee box",
+      "subtitle": "Two fresh bags, picked for you. Cancel anytime.",
+      "cta": {
+        "label": "Start my box",
+        "href": "#products"
+      }
+    }
+  },
+  "store": {
+    "currency": "INR",
+    "payment": {
+      "mode": "test"
+    }
+  },
+  "nav": {
+    "cta": {
+      "label": "View cart",
+      "href": "/cart"
+    }
+  },
+  "footer": {
+    "text": "Roasted in small batches in Coorg, shipped within 48 hours.",
+    "copyright": "© 2026 Ember & Bean",
+    "socialLinks": [
+      {
+        "type": "instagram",
+        "label": "Instagram",
+        "href": "https://instagram.com/"
+      },
+      {
+        "type": "email",
+        "label": "hello@emberandbean.in",
+        "href": "mailto:hello@emberandbean.in"
+      }
+    ]
+  }
+}

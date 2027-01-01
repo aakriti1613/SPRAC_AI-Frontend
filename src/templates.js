@@ -59,6 +59,19 @@ export const templateCategories = [
       },
     ],
   },
+  {
+    id: "sites",
+    title: "Landing pages, stores and booking sites",
+    description: "Ready designs to fill in. Build, then deploy.",
+    templates: [
+      { id: "site-software", name: "Software Product", type: "site", description: "Dark landing page for an app or service, with pricing and questions.", accent: "#6366f1", tags: ["Dark", "Pricing", "FAQ"], inputMode: "builder" },
+      { id: "site-local", name: "Local Business", type: "site", description: "Warm page for a café, salon or shop, with prices, photos and opening hours.", accent: "#b45309", tags: ["Prices", "Photos", "Map"], inputMode: "builder" },
+      { id: "store-coffee", name: "Coffee Store", type: "site", description: "Store with six products, cart, checkout and order confirmation.", accent: "#b45309", tags: ["Cart", "Checkout", "Newsletter"], inputMode: "builder" },
+      { id: "store-handmade", name: "Handmade Goods", type: "site", description: "Calm store for handmade products and gifts.", accent: "#0f766e", tags: ["Cart", "Checkout", "Gifts"], inputMode: "builder" },
+      { id: "booking-studio", name: "Class Studio", type: "site", description: "Bookings for classes and private sessions, with teachers.", accent: "#0d9488", tags: ["Services", "Time picker", "Team"], inputMode: "builder" },
+      { id: "booking-clinic", name: "Clinic Visits", type: "site", description: "Appointments for a clinic: treatment, day and time.", accent: "#2563eb", tags: ["Services", "Time picker", "Hours"], inputMode: "builder" },
+    ],
+  },
 ];
 
 export const templates = templateCategories.flatMap((category) =>

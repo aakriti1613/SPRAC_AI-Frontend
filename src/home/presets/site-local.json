@@ -1,0 +1,222 @@
+{
+  "sparcVersion": 1,
+  "websiteType": "landing",
+  "styleLevel": "amazing",
+  "industry": "generic",
+  "brand": {
+    "name": "Copper Kettle Café",
+    "logoText": "CK"
+  },
+  "theme": {
+    "primary": "#b45309",
+    "mode": "light",
+    "radius": "lg",
+    "density": "comfortable",
+    "buttonSize": "md",
+    "font": "system"
+  },
+  "rooms": {
+    "enabled": [
+      "about",
+      "pricing",
+      "testimonials",
+      "faq",
+      "gallery",
+      "location-map",
+      "cta-banner"
+    ]
+  },
+  "meta": {
+    "title": "Copper Kettle Café | Fresh coffee and baking",
+    "description": "A neighbourhood café with fresh coffee, all-day breakfast and warm bread."
+  },
+  "nav": {
+    "cta": {
+      "label": "Find us",
+      "href": "#location-map"
+    }
+  },
+  "footer": {
+    "text": "Baked every morning.",
+    "copyright": "© 2026 Copper Kettle Café",
+    "socialLinks": [
+      {
+        "type": "email",
+        "label": "hello@example.com",
+        "href": "mailto:hello@example.com"
+      }
+    ]
+  },
+  "sections": {
+    "hero": {
+      "eyebrow": "Your neighbourhood café",
+      "title": "Slow mornings start here",
+      "highlight": "Slow",
+      "subtitle": "Fresh coffee, warm bread and a table by the window. Open every day from 8.",
+      "primaryCta": {
+        "label": "See the menu",
+        "href": "#pricing"
+      },
+      "secondaryCta": {
+        "label": "Find us",
+        "href": "#location-map"
+      }
+    },
+    "about": {
+      "heading": "Made by hand, every day",
+      "body": "We bake in small batches from six in the morning. Everything on the counter was made today, a few steps from where you sit.",
+      "highlights": [
+        {
+          "value": "6 am",
+          "label": "Ovens on"
+        },
+        {
+          "value": "Daily",
+          "label": "Fresh bread"
+        },
+        {
+          "value": "Free",
+          "label": "Wi-Fi"
+        }
+      ]
+    },
+    "services": {
+      "heading": "What we do",
+      "items": [
+        {
+          "title": "Breakfast all day",
+          "icon": "Coffee",
+          "description": "Eggs, toast and good coffee until we close."
+        },
+        {
+          "title": "Cakes to order",
+          "icon": "Cake",
+          "description": "Tell us the day before and we bake it for you."
+        },
+        {
+          "title": "Small events",
+          "icon": "Users",
+          "description": "Book the back room for up to 20 people."
+        }
+      ]
+    },
+    "pricing": {
+      "heading": "Favourites",
+      "plans": [
+        {
+          "name": "Coffee and croissant",
+          "price": "₹220",
+          "features": [
+            "Any hot coffee",
+            "Butter croissant"
+          ],
+          "cta": {
+            "label": "Visit us",
+            "href": "#location-map"
+          }
+        },
+        {
+          "name": "Big breakfast",
+          "price": "₹390",
+          "highlighted": true,
+          "features": [
+            "Two eggs",
+            "Toast and butter",
+            "Fresh juice",
+            "Any hot drink"
+          ],
+          "cta": {
+            "label": "Visit us",
+            "href": "#location-map"
+          }
+        },
+        {
+          "name": "Afternoon tea",
+          "price": "₹340",
+          "features": [
+            "Pot of tea",
+            "Two small cakes"
+          ],
+          "cta": {
+            "label": "Visit us",
+            "href": "#location-map"
+          }
+        }
+      ]
+    },
+    "testimonials": {
+      "heading": "From our regulars",
+      "items": [
+        {
+          "quote": "Paste a real review from a customer here.",
+          "author": "Customer name",
+          "role": "Where they are from"
+        },
+        {
+          "quote": "Paste a real review from a customer here.",
+          "author": "Customer name",
+          "role": "Where they are from"
+        },
+        {
+          "quote": "Paste a real review from a customer here.",
+          "author": "Customer name",
+          "role": "Where they are from"
+        }
+      ]
+    },
+    "faq": {
+      "heading": "Good to know",
+      "items": [
+        {
+          "question": "Do you take bookings?",
+          "answer": "Only for groups of six or more. Send us a message."
+        },
+        {
+          "question": "Is there parking?",
+          "answer": "Yes, on the street behind the café."
+        },
+        {
+          "question": "Do you have vegan options?",
+          "answer": "Yes, every day."
+        }
+      ]
+    },
+    "gallery": {
+      "heading": "Inside the café",
+      "images": [
+        {
+          "src": "https://picsum.photos/seed/kettle-counter/900/600",
+          "alt": "The counter with fresh bread"
+        },
+        {
+          "src": "https://picsum.photos/seed/kettle-window/900/600",
+          "alt": "A table by the window"
+        },
+        {
+          "src": "https://picsum.photos/seed/kettle-cake/900/600",
+          "alt": "A cake on a stand"
+        }
+      ]
+    },
+    "location-map": {
+      "heading": "Come and see us",
+      "address": "Your street, your area, your city",
+      "hours": [
+        "Monday to Friday: 8 am to 8 pm",
+        "Saturday and Sunday: 9 am to 9 pm"
+      ]
+    },
+    "cta-banner": {
+      "title": "Your table is waiting",
+      "subtitle": "Open every day from 8.",
+      "cta": {
+        "label": "Send a message",
+        "href": "#contact-form"
+      }
+    },
+    "contact-form": {
+      "heading": "Talk to us",
+      "text": "Questions or a cake order? We answer the same day."
+    }
+  }
+}

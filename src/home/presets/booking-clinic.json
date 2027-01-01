@@ -1,0 +1,173 @@
+{
+  "sparcVersion": 1,
+  "websiteType": "booking",
+  "styleLevel": "amazing",
+  "industry": "healthcare",
+  "brand": {
+    "name": "Bright Smile Dental",
+    "logoText": "BS"
+  },
+  "theme": {
+    "primary": "#2563eb",
+    "mode": "light",
+    "radius": "lg",
+    "density": "comfortable",
+    "buttonSize": "md",
+    "font": "system"
+  },
+  "rooms": {
+    "enabled": [
+      "team",
+      "testimonials",
+      "faq",
+      "location-map"
+    ]
+  },
+  "meta": {
+    "title": "Bright Smile Dental | Book a visit",
+    "description": "Book a dental visit online. Check-ups, cleaning and treatment."
+  },
+  "sections": {
+    "hero": {
+      "eyebrow": "Family dental clinic",
+      "title": "A calm visit, a bright smile",
+      "highlight": "bright",
+      "subtitle": "Choose a treatment and a time that suits you. No phone call needed.",
+      "primaryCta": {
+        "label": "Book a visit",
+        "href": "#services"
+      },
+      "secondaryCta": {
+        "label": "Meet the dentists",
+        "href": "#team"
+      }
+    },
+    "faq": {
+      "heading": "Before your visit",
+      "items": [
+        {
+          "question": "What should I bring?",
+          "answer": "Your old reports, if you have any."
+        },
+        {
+          "question": "Can I change my time?",
+          "answer": "Yes, call us at least three hours before."
+        },
+        {
+          "question": "Do you treat children?",
+          "answer": "Yes, from the first tooth."
+        }
+      ]
+    },
+    "team": {
+      "heading": "Your dentists",
+      "members": [
+        {
+          "name": "Dentist name",
+          "role": "General dentistry"
+        },
+        {
+          "name": "Dentist name",
+          "role": "Children's dentistry"
+        },
+        {
+          "name": "Dentist name",
+          "role": "Orthodontics"
+        }
+      ]
+    },
+    "testimonials": {
+      "heading": "From our patients",
+      "items": [
+        {
+          "quote": "Paste a real review from a customer here.",
+          "author": "Customer name",
+          "role": "Where they are from"
+        },
+        {
+          "quote": "Paste a real review from a customer here.",
+          "author": "Customer name",
+          "role": "Where they are from"
+        },
+        {
+          "quote": "Paste a real review from a customer here.",
+          "author": "Customer name",
+          "role": "Where they are from"
+        }
+      ]
+    },
+    "location-map": {
+      "heading": "Where we are",
+      "address": "Your street, your area, your city",
+      "hours": [
+        "Monday to Saturday: 9:30 am to 6:30 pm",
+        "Sunday: closed"
+      ]
+    }
+  },
+  "booking": {
+    "currency": "INR",
+    "services": [
+      {
+        "id": "check-up",
+        "name": "Check-up",
+        "durationMin": 30,
+        "price": 500,
+        "description": "A full look at your teeth and gums."
+      },
+      {
+        "id": "cleaning",
+        "name": "Cleaning",
+        "durationMin": 45,
+        "price": 1200,
+        "description": "Scaling and polishing."
+      },
+      {
+        "id": "filling",
+        "name": "Filling",
+        "durationMin": 60,
+        "price": 1800,
+        "description": "Tooth-coloured filling for one tooth."
+      },
+      {
+        "id": "child-visit",
+        "name": "Child's visit",
+        "durationMin": 30,
+        "price": 400,
+        "description": "A friendly first visit for children."
+      }
+    ],
+    "availability": {
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "open": "09:30",
+      "close": "18:30",
+      "stepMin": 30,
+      "leadHours": 3,
+      "horizonDays": 45
+    }
+  },
+  "nav": {
+    "cta": {
+      "label": "Book a visit",
+      "href": "#services"
+    }
+  },
+  "footer": {
+    "text": "Gentle dental care for the whole family.",
+    "copyright": "© 2026 Bright Smile Dental",
+    "socialLinks": [
+      {
+        "type": "email",
+        "label": "hello@example.com",
+        "href": "mailto:hello@example.com"
+      }
+    ]
+  }
+}

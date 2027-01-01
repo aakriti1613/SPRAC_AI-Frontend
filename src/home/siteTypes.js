@@ -1,6 +1,5 @@
 // The five kinds of website SPARC AI can build, in plain words, and which ready
-// templates exist for each. Templates exist only for some kinds; the others are
-// built with SPARC AI.
+// templates exist for each.
 import { templates } from "../templates";
 
 export const SITE_TYPES = [
@@ -32,7 +31,7 @@ export const SITE_TYPES = [
     includes: ["Services and pricing", "FAQ and reviews", "Contact"],
     icon: "Globe",
     accent: "#a78bfa",
-    templateIds: [],
+    templateIds: ["site-software", "site-local"],
   },
   {
     id: "ecommerce",
@@ -42,7 +41,7 @@ export const SITE_TYPES = [
     includes: ["Product pages", "Cart and checkout", "Order confirmation"],
     icon: "ShoppingCart",
     accent: "#34d399",
-    templateIds: [],
+    templateIds: ["store-coffee", "store-handmade"],
   },
   {
     id: "booking",
@@ -52,7 +51,7 @@ export const SITE_TYPES = [
     includes: ["Services list", "Day and time picker", "Booking confirmation"],
     icon: "CalendarCheck",
     accent: "#f472b6",
-    templateIds: [],
+    templateIds: ["booking-studio", "booking-clinic"],
   },
 ];
 

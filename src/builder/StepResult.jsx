@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { ArrowLeft, CheckCircle2, ExternalLink, GitBranch, Globe, Hammer, Loader2, Rocket } from "lucide-react";
 import { ErrorBox, Spinner, card, ghostBtn, inputCls, label, primaryBtn } from "./ui";
 import { summarize } from "./builderState";
+import TestReport from "./TestReport";
 
 function Checks({ checklist }) {
   const failed = checklist.checks.filter((c) => !c.pass);
@@ -21,6 +22,49 @@ function Checks({ checklist }) {
           ))}
         </ul>
       )}
+    </div>
+  );
+}
+
+/** Was the site really compiled here? */
+function Compiled({ build }) {
+  if (!build) return null;
+  if (build.skipped) return <p className="text-xs text-slate-400" data-testid="compile-note">{build.reason || "Not compiled here. Vercel compiles the site when it is deployed."}</p>;
+  return (
+    <p className="flex items-center gap-2 text-sm text-slate-200" data-testid="compile-note">
+      <CheckCircle2 className="h-4 w-4 text-emerald-300" aria-hidden /> The website compiles ({(build.ms / 1000).toFixed(1)} s)
+    </p>
+  );
+}
+
+/** Where the site keeps its data, and the admin login of a portal (shown once). */
+function Database({ database }) {
+  if (!database) return null;
+  const login = database.adminEmail && [["Admin email", database.adminEmail], ["Admin password", database.adminPassword]];
+  return (
+    <div className="mt-3 space-y-2" data-testid="database">
+      {login && (
+        <div className="rounded-lg border border-white/[0.12] bg-white/[0.04] p-3">
+          <p className="text-xs font-semibold text-amber-200">Save this login now. It is not shown again.</p>
+          <dl className="mt-2 space-y-1 text-sm">
+            {login.map(([name, value]) => (
+              <div key={name} className="flex flex-wrap gap-x-2">
+                <dt className="text-slate-400">{name}:</dt>
+                <dd className="break-all font-mono text-slate-100">{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      )}
+      {database.kind === "shared" && <p className="text-xs text-slate-300">Messages, orders and bookings are saved in your Supabase database.</p>}
+      {database.supabaseUrl && (
+        <a className="inline-flex items-center gap-1 text-sm text-sky-300 hover:underline" href={database.supabaseUrl} target="_blank" rel="noreferrer">
+          Open the database <ExternalLink className="h-3.5 w-3.5" aria-hidden />
+        </a>
+      )}
+      {(database.notes || []).map((n) => (
+        <p key={n} className="text-xs text-amber-200" role="alert">{n}</p>
+      ))}
     </div>
   );
 }
@@ -59,7 +103,7 @@ function Pipeline({ built, pushed, live, busy }) {
   );
 }
 
-export default function StepResult({ state, dispatch, onBuild, onPush, onDeploy }) {
+export default function StepResult({ state, dispatch, onBuild, onTest, onPush, onDeploy }) {
   const { buildResult, repo, deployment, busy } = state;
   const building = busy === "building";
 
@@ -68,7 +112,7 @@ export default function StepResult({ state, dispatch, onBuild, onPush, onDeploy 
       <div className={card}>
         <p className="text-lg font-semibold text-white">{summarize(state.config)}</p>
         <div className="mt-6">
-          <Pipeline built={Boolean(buildResult)} pushed={Boolean(repo)} live={Boolean(deployment)} busy={busy} />
+          <Pipeline built={Boolean(buildResult)} pushed={Boolean(repo)} live={deployment?.status === "READY"} busy={busy} />
         </div>
         <div className="mt-6 max-w-md">
           <label htmlFor="project-name" className={label}>
@@ -81,7 +125,7 @@ export default function StepResult({ state, dispatch, onBuild, onPush, onDeploy 
             <button type="button" className={primaryBtn} disabled={!state.projectName || Boolean(busy)} onClick={onBuild}>
               <Hammer className="h-4 w-4" /> Build the project
             </button>
-            {building && <Spinner text="Assembling and checking…" />}
+            {building && <Spinner text="Assembling, compiling and checking…" />}
           </div>
         )}
       </div>
@@ -89,7 +133,10 @@ export default function StepResult({ state, dispatch, onBuild, onPush, onDeploy 
       {buildResult && (
         <div className={`${card} space-y-4`} data-testid="build-result">
           <h2 className="text-sm font-semibold text-white">Your project is ready</h2>
-          <Checks checklist={buildResult.verify.checklist} />
+          <div className="space-y-2">
+            <Checks checklist={buildResult.verify.checklist} />
+            <Compiled build={buildResult.verify.build} />
+          </div>
           <dl className="grid gap-3 text-sm sm:grid-cols-3">
             <div>
               <dt className="text-xs uppercase tracking-wide text-slate-500">Components reused</dt>
@@ -107,7 +154,7 @@ export default function StepResult({ state, dispatch, onBuild, onPush, onDeploy 
           <p className="text-xs text-slate-500">The exact version of every component is recorded in sparc.lock.json inside the project.</p>
 
           <div className="border-t border-white/[0.08] pt-4">
-            <p className="mb-3 text-sm text-slate-300">Put it online (uses your server's GitHub and Vercel access):</p>
+            <p className="mb-3 text-sm text-slate-300">Put it online (uses your server's GitHub, Vercel and Supabase access):</p>
             <div className="flex flex-wrap items-center gap-3">
               <button type="button" className={ghostBtn} disabled={Boolean(busy) || Boolean(repo)} onClick={onPush}>
                 <GitBranch className="h-4 w-4" /> {repo ? "Pushed to GitHub" : "Push to GitHub"}
@@ -116,7 +163,7 @@ export default function StepResult({ state, dispatch, onBuild, onPush, onDeploy 
                 <Rocket className="h-4 w-4" /> {deployment ? "Deployed" : "Deploy"}
               </button>
               {busy === "pushing" && <Spinner text="Creating the repository…" />}
-              {busy === "deploying" && <Spinner text="Deploying (this can take a minute)…" />}
+              {busy === "deploying" && <Spinner text={state.progress || "Deploying…"} />}
             </div>
             <ul className="mt-3 space-y-1 text-sm">
               {repo && (
@@ -130,17 +177,20 @@ export default function StepResult({ state, dispatch, onBuild, onPush, onDeploy 
             {deployment && (
               <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="mt-4 rounded-xl border border-emerald-400/40 bg-emerald-400/10 p-4">
                 <p className="flex items-center gap-2 text-sm font-semibold text-emerald-200">
-                  <Rocket className="h-4 w-4" aria-hidden /> Your website is live!
+                  <Rocket className="h-4 w-4" aria-hidden /> {deployment.status === "READY" ? "Your website is live!" : "Almost there: still building"}
                 </p>
                 <a className="mt-2 inline-flex items-center gap-1 break-all text-sm text-sky-300 hover:underline" href={deployment.deploymentUrl} target="_blank" rel="noreferrer">
                   Live site <ExternalLink className="h-3.5 w-3.5" />
                 </a>
                 <span className="ml-2 text-xs text-slate-400">{deployment.message}</span>
+                <Database database={deployment.database} />
               </motion.div>
             )}
           </div>
         </div>
       )}
+
+      {buildResult && state.tests && <TestReport tests={state.tests} onAgain={() => onTest(buildResult.name)} />}
 
       <ErrorBox message={state.error} />
 

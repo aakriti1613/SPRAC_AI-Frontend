@@ -1,0 +1,181 @@
+{
+  "sparcVersion": 1,
+  "websiteType": "booking",
+  "styleLevel": "amazing",
+  "industry": "school",
+  "brand": {
+    "name": "Still Point Yoga",
+    "logoText": "SP"
+  },
+  "theme": {
+    "primary": "#0d9488",
+    "mode": "light",
+    "radius": "lg",
+    "density": "comfortable",
+    "buttonSize": "md",
+    "font": "system"
+  },
+  "rooms": {
+    "enabled": [
+      "team",
+      "testimonials",
+      "faq",
+      "location-map"
+    ]
+  },
+  "meta": {
+    "title": "Still Point Yoga | Book a class",
+    "description": "Yoga classes, workshops and private sessions in the heart of the city. Book online in seconds."
+  },
+  "sections": {
+    "hero": {
+      "eyebrow": "Yoga and wellness studio",
+      "title": "Find your still point",
+      "highlight": "still",
+      "subtitle": "Small classes, kind teachers and a calm room. Book your first class online in seconds.",
+      "primaryCta": {
+        "label": "Book a class",
+        "href": "#book"
+      },
+      "secondaryCta": {
+        "label": "Meet the teachers",
+        "href": "#team"
+      }
+    },
+    "faq": {
+      "heading": "Before your first class",
+      "items": [
+        {
+          "question": "Do I need experience?",
+          "answer": "No. Every class has options for beginners."
+        },
+        {
+          "question": "What should I bring?",
+          "answer": "Just yourself. Mats and props are provided."
+        },
+        {
+          "question": "Can I cancel?",
+          "answer": "Yes, up to 4 hours before the class."
+        }
+      ]
+    },
+    "team": {
+      "heading": "Your teachers",
+      "members": [
+        {
+          "name": "Ananya Rao",
+          "role": "Founder, Vinyasa and breathwork",
+          "photo": "https://picsum.photos/seed/ananya/600/600"
+        },
+        {
+          "name": "Kabir Shah",
+          "role": "Restorative and yin",
+          "photo": "https://picsum.photos/seed/kabirshah/600/600"
+        },
+        {
+          "name": "Isha Menon",
+          "role": "Prenatal and gentle flow",
+          "photo": "https://picsum.photos/seed/ishamenon/600/600"
+        }
+      ]
+    },
+    "testimonials": {
+      "heading": "From our students",
+      "items": [
+        {
+          "quote": "Paste a real review from a customer here.",
+          "author": "Customer name",
+          "role": "Where they are from"
+        },
+        {
+          "quote": "Paste a real review from a customer here.",
+          "author": "Customer name",
+          "role": "Where they are from"
+        },
+        {
+          "quote": "Paste a real review from a customer here.",
+          "author": "Customer name",
+          "role": "Where they are from"
+        }
+      ]
+    },
+    "location-map": {
+      "heading": "Find us",
+      "address": "12, Lotus Lane, Indiranagar, Bengaluru 560038",
+      "hours": [
+        "Mon to Sat: 6am to 8pm",
+        "Sunday: closed"
+      ]
+    }
+  },
+  "booking": {
+    "currency": "INR",
+    "services": [
+      {
+        "id": "morning-flow",
+        "name": "Morning flow",
+        "durationMin": 60,
+        "price": 600,
+        "description": "A gentle vinyasa class to start the day."
+      },
+      {
+        "id": "restorative-evening",
+        "name": "Restorative evening",
+        "durationMin": 75,
+        "price": 700,
+        "description": "Slow stretches and deep rest after work."
+      },
+      {
+        "id": "private-session",
+        "name": "Private session",
+        "durationMin": 60,
+        "price": 1800,
+        "description": "One-to-one practice built around you."
+      },
+      {
+        "id": "weekend-workshop",
+        "name": "Weekend workshop",
+        "durationMin": 120,
+        "price": 1500,
+        "description": "Breathwork and mobility in a small group."
+      }
+    ],
+    "availability": {
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "open": "06:00",
+      "close": "20:00",
+      "stepMin": 60,
+      "leadHours": 4,
+      "horizonDays": 30
+    }
+  },
+  "nav": {
+    "cta": {
+      "label": "Book a class",
+      "href": "#book"
+    }
+  },
+  "footer": {
+    "text": "Breathe. Move. Come back to yourself.",
+    "copyright": "© 2026 Still Point Yoga",
+    "socialLinks": [
+      {
+        "type": "instagram",
+        "label": "Instagram",
+        "href": "https://instagram.com/"
+      },
+      {
+        "type": "email",
+        "label": "namaste@stillpoint.yoga",
+        "href": "mailto:namaste@stillpoint.yoga"
+      }
+    ]
+  }
+}

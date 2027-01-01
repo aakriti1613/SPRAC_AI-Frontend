@@ -1,0 +1,177 @@
+{
+  "sparcVersion": 1,
+  "websiteType": "ecommerce",
+  "styleLevel": "amazing",
+  "industry": "generic",
+  "brand": {
+    "name": "Clay & Thread",
+    "logoText": "CT"
+  },
+  "theme": {
+    "primary": "#0f766e",
+    "mode": "light",
+    "radius": "lg",
+    "density": "comfortable",
+    "buttonSize": "md",
+    "font": "system"
+  },
+  "rooms": {
+    "enabled": [
+      "testimonials",
+      "faq",
+      "newsletter",
+      "cta-banner"
+    ]
+  },
+  "meta": {
+    "title": "Clay & Thread | Handmade home goods",
+    "description": "Handmade ceramics and textiles for everyday use."
+  },
+  "sections": {
+    "hero": {
+      "eyebrow": "Handmade home goods",
+      "title": "Everyday things, made with care",
+      "highlight": "care",
+      "subtitle": "Ceramics and textiles made by hand in small numbers, for homes that are lived in.",
+      "primaryCta": {
+        "label": "Shop now",
+        "href": "#products"
+      }
+    },
+    "faq": {
+      "heading": "Before you order",
+      "items": [
+        {
+          "question": "Is every piece the same?",
+          "answer": "No. They are made by hand, so size and colour vary a little."
+        },
+        {
+          "question": "How long does delivery take?",
+          "answer": "Write your own delivery time here."
+        },
+        {
+          "question": "Can I return something?",
+          "answer": "Write your own return rule here."
+        }
+      ]
+    },
+    "testimonials": {
+      "heading": "What customers say",
+      "items": [
+        {
+          "quote": "Paste a real review from a customer here.",
+          "author": "Customer name",
+          "role": "Where they are from"
+        },
+        {
+          "quote": "Paste a real review from a customer here.",
+          "author": "Customer name",
+          "role": "Where they are from"
+        },
+        {
+          "quote": "Paste a real review from a customer here.",
+          "author": "Customer name",
+          "role": "Where they are from"
+        }
+      ]
+    },
+    "product-list": {
+      "heading": "New from the studio",
+      "subtitle": "Small numbers, made by hand.",
+      "products": [
+        {
+          "id": "stone-mug",
+          "name": "Stone mug",
+          "description": "Thick walls keep tea warm. Holds 300 ml.",
+          "price": 650,
+          "category": "Ceramics",
+          "badge": "Bestseller",
+          "image": "https://picsum.photos/seed/ct-stone-mug/700/700",
+          "inStock": true
+        },
+        {
+          "id": "serving-bowl",
+          "name": "Serving bowl",
+          "description": "Wide and deep, for salads and pasta.",
+          "price": 1450,
+          "category": "Ceramics",
+          "image": "https://picsum.photos/seed/ct-serving-bowl/700/700",
+          "inStock": true
+        },
+        {
+          "id": "bud-vase",
+          "name": "Bud vase",
+          "description": "For one stem or three.",
+          "price": 780,
+          "category": "Ceramics",
+          "badge": "New",
+          "image": "https://picsum.photos/seed/ct-bud-vase/700/700",
+          "inStock": true
+        },
+        {
+          "id": "linen-throw",
+          "name": "Linen throw",
+          "description": "Soft washed linen, 130 by 170 cm.",
+          "price": 2900,
+          "category": "Textiles",
+          "image": "https://picsum.photos/seed/ct-linen-throw/700/700",
+          "inStock": true
+        },
+        {
+          "id": "cotton-runner",
+          "name": "Cotton table runner",
+          "description": "Handwoven, machine washable.",
+          "price": 1200,
+          "category": "Textiles",
+          "image": "https://picsum.photos/seed/ct-cotton-runner/700/700",
+          "inStock": true
+        },
+        {
+          "id": "gift-set",
+          "name": "Two mug gift set",
+          "description": "Two stone mugs in a card box.",
+          "price": 1190,
+          "category": "Gifts",
+          "badge": "Gift idea",
+          "image": "https://picsum.photos/seed/ct-gift-set/700/700",
+          "inStock": true
+        }
+      ]
+    },
+    "newsletter": {
+      "heading": "New pieces first",
+      "text": "One email when a new batch is ready."
+    },
+    "cta-banner": {
+      "title": "Looking for a gift?",
+      "subtitle": "The two mug set comes ready to give.",
+      "cta": {
+        "label": "See gifts",
+        "href": "#products"
+      }
+    }
+  },
+  "store": {
+    "currency": "INR",
+    "payment": {
+      "mode": "test"
+    }
+  },
+  "nav": {
+    "cta": {
+      "label": "View cart",
+      "href": "/cart"
+    }
+  },
+  "footer": {
+    "text": "Made by hand in small numbers.",
+    "copyright": "© 2026 Clay & Thread",
+    "socialLinks": [
+      {
+        "type": "email",
+        "label": "hello@example.com",
+        "href": "mailto:hello@example.com"
+      }
+    ]
+  }
+}

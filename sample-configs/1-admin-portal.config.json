@@ -1,0 +1,368 @@
+{
+  "sparcVersion": 1,
+  "websiteType": "admin-portal",
+  "styleLevel": "amazing",
+  "industry": "healthcare",
+  "brand": {
+    "name": "CarePulse Health",
+    "logoText": "CP"
+  },
+  "theme": {
+    "primary": "#0f766e",
+    "mode": "light",
+    "radius": "lg",
+    "density": "comfortable",
+    "buttonSize": "md",
+    "font": "system"
+  },
+  "rooms": {
+    "enabled": [
+      "dashboard-chart",
+      "export-button",
+      "settings",
+      "users-roles",
+      "notifications",
+      "activity-log",
+      "file-upload"
+    ]
+  },
+  "loginPage": {
+    "badge": "CarePulse Health",
+    "headline": "Every clinic, one calm control room",
+    "description": "Appointments, patients, doctors and billing for all your clinics, in one secure place."
+  },
+  "modules": [
+    {
+      "id": "appointments",
+      "singularName": "Appointment",
+      "pluralName": "Appointments",
+      "icon": "CalendarClock",
+      "fields": [
+        {
+          "label": "Patient Name",
+          "type": "text",
+          "key": "patient_name",
+          "required": true,
+          "width": "half"
+        },
+        {
+          "label": "Appointment Date",
+          "type": "datetime",
+          "key": "appointment_date",
+          "required": true,
+          "width": "half"
+        },
+        {
+          "label": "Department",
+          "type": "select",
+          "key": "department",
+          "required": false,
+          "width": "half",
+          "options": [
+            "OPD",
+            "Diagnostics",
+            "Pharmacy",
+            "Follow Up"
+          ]
+        },
+        {
+          "label": "Doctor",
+          "type": "text",
+          "key": "doctor",
+          "required": false,
+          "width": "half"
+        },
+        {
+          "label": "Status",
+          "type": "select",
+          "key": "status",
+          "required": false,
+          "width": "half",
+          "options": [
+            "Scheduled",
+            "Completed",
+            "Cancelled",
+            "No Show"
+          ]
+        },
+        {
+          "label": "Fee",
+          "type": "currency",
+          "key": "fee",
+          "required": false,
+          "width": "half"
+        }
+      ],
+      "listColumns": [
+        "patient_name",
+        "appointment_date",
+        "department",
+        "status"
+      ]
+    },
+    {
+      "id": "patients",
+      "singularName": "Patient",
+      "pluralName": "Patients",
+      "icon": "UserRound",
+      "fields": [
+        {
+          "label": "Patient Name",
+          "type": "text",
+          "key": "name",
+          "required": true,
+          "width": "half"
+        },
+        {
+          "label": "Mobile",
+          "type": "phone",
+          "key": "mobile",
+          "required": false,
+          "width": "half"
+        },
+        {
+          "label": "Email",
+          "type": "email",
+          "key": "email",
+          "required": false,
+          "width": "half"
+        },
+        {
+          "label": "Date of Birth",
+          "type": "date",
+          "key": "dob",
+          "required": false,
+          "width": "half"
+        },
+        {
+          "label": "Gender",
+          "type": "select",
+          "key": "gender",
+          "required": false,
+          "width": "half",
+          "options": [
+            "Male",
+            "Female",
+            "Other"
+          ]
+        },
+        {
+          "label": "Blood Group",
+          "type": "select",
+          "key": "blood_group",
+          "required": false,
+          "width": "half",
+          "options": [
+            "A+",
+            "A-",
+            "B+",
+            "B-",
+            "O+",
+            "O-",
+            "AB+",
+            "AB-"
+          ]
+        },
+        {
+          "label": "Care Status",
+          "type": "select",
+          "key": "care_status",
+          "required": true,
+          "width": "half",
+          "options": [
+            "New",
+            "In Care",
+            "Follow Up",
+            "Closed"
+          ]
+        },
+        {
+          "label": "Notes",
+          "type": "textarea",
+          "key": "notes",
+          "required": false,
+          "width": "full"
+        }
+      ],
+      "listColumns": [
+        "name",
+        "mobile",
+        "care_status",
+        "dob"
+      ]
+    },
+    {
+      "id": "doctors",
+      "singularName": "Doctor",
+      "pluralName": "Doctors",
+      "icon": "UserCheck",
+      "fields": [
+        {
+          "label": "Name",
+          "type": "text",
+          "key": "name",
+          "required": true,
+          "width": "half"
+        },
+        {
+          "label": "Specialisation",
+          "type": "text",
+          "key": "specialisation",
+          "required": false,
+          "width": "half"
+        },
+        {
+          "label": "Phone",
+          "type": "phone",
+          "key": "phone",
+          "required": false,
+          "width": "half"
+        },
+        {
+          "label": "Email",
+          "type": "email",
+          "key": "email",
+          "required": false,
+          "width": "half"
+        },
+        {
+          "label": "Consultation Fee",
+          "type": "currency",
+          "key": "fee",
+          "required": false,
+          "width": "half"
+        },
+        {
+          "label": "Available",
+          "type": "toggle",
+          "key": "available",
+          "required": false,
+          "width": "half"
+        }
+      ],
+      "listColumns": [
+        "name",
+        "specialisation",
+        "phone",
+        "available"
+      ]
+    },
+    {
+      "id": "bookings",
+      "singularName": "Booking",
+      "pluralName": "Bookings",
+      "icon": "CalendarClock",
+      "fields": [
+        {
+          "label": "Customer Name",
+          "type": "text",
+          "key": "customer_name",
+          "required": true,
+          "width": "half"
+        },
+        {
+          "label": "Service",
+          "type": "text",
+          "key": "service",
+          "required": false,
+          "width": "half"
+        },
+        {
+          "label": "Date & Time",
+          "type": "datetime",
+          "key": "slot",
+          "required": true,
+          "width": "half"
+        },
+        {
+          "label": "Phone",
+          "type": "phone",
+          "key": "phone",
+          "required": false,
+          "width": "half"
+        },
+        {
+          "label": "Status",
+          "type": "select",
+          "key": "status",
+          "required": false,
+          "width": "half",
+          "options": [
+            "Requested",
+            "Confirmed",
+            "Completed",
+            "Cancelled"
+          ]
+        }
+      ],
+      "listColumns": [
+        "customer_name",
+        "service",
+        "slot",
+        "status"
+      ]
+    },
+    {
+      "id": "invoices",
+      "singularName": "Invoice",
+      "pluralName": "Invoices",
+      "icon": "FileText",
+      "fields": [
+        {
+          "label": "Invoice Number",
+          "type": "text",
+          "key": "invoice_number",
+          "required": true,
+          "width": "half"
+        },
+        {
+          "label": "Customer",
+          "type": "text",
+          "key": "customer",
+          "required": true,
+          "width": "half"
+        },
+        {
+          "label": "Amount",
+          "type": "currency",
+          "key": "amount",
+          "required": false,
+          "width": "half"
+        },
+        {
+          "label": "Issue Date",
+          "type": "date",
+          "key": "issue_date",
+          "required": false,
+          "width": "half"
+        },
+        {
+          "label": "Due Date",
+          "type": "date",
+          "key": "due_date",
+          "required": false,
+          "width": "half"
+        },
+        {
+          "label": "Status",
+          "type": "select",
+          "key": "status",
+          "required": true,
+          "width": "half",
+          "options": [
+            "Draft",
+            "Sent",
+            "Paid",
+            "Overdue"
+          ]
+        }
+      ],
+      "listColumns": [
+        "invoice_number",
+        "customer",
+        "amount",
+        "status"
+      ]
+    }
+  ]
+}

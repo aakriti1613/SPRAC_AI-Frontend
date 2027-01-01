@@ -8,10 +8,48 @@ import { siteTypeById, templatesFor } from "./siteTypes";
 
 const bar = "rounded-sm bg-white/25";
 
+/** A small drawing of a landing page, store or booking site in the template's own colour. */
+function SitePreview({ id, accent }) {
+  const dark = id === "site-software";
+  const soft = dark ? "bg-white/15" : "bg-black/10";
+  const box = dark ? "border-white/10 bg-white/[0.05]" : "border-black/10 bg-white";
+  return (
+    <div className="flex h-full w-full flex-col p-4" style={{ background: dark ? "#0b0f1a" : `color-mix(in srgb, ${accent} 7%, #fff)` }}>
+      <div className="flex items-center justify-between">
+        <div className="h-1.5 w-9 rounded-sm" style={{ background: accent }} />
+        <div className="flex items-center gap-1.5"><div className={`h-1 w-5 rounded-sm ${soft}`} /><div className={`h-1 w-5 rounded-sm ${soft}`} /><div className="h-3 w-8 rounded" style={{ background: accent }} /></div>
+      </div>
+      <div className="mt-3 flex items-center gap-3">
+        <div className="flex-1">
+          <div className={`h-2.5 w-4/5 rounded-sm ${dark ? "bg-white/80" : "bg-black/70"}`} />
+          <div className="mt-1.5 h-2.5 w-1/2 rounded-sm" style={{ background: accent }} />
+          <div className={`mt-2 h-1 w-full rounded-sm ${soft}`} />
+        </div>
+        <div className="h-12 w-20 rounded-md" style={{ background: `linear-gradient(135deg, ${accent}, transparent)` }} />
+      </div>
+      {id.startsWith("booking") ? (
+        <div className="mt-4 grid flex-1 grid-cols-[1fr_1.4fr] gap-2">
+          <div className="flex flex-col gap-1.5">{[0, 1, 2].map((i) => (<div key={i} className={`flex-1 rounded border ${box}`} style={i === 0 ? { borderColor: accent } : undefined} />))}</div>
+          <div className={`grid grid-cols-4 gap-1 rounded border p-1.5 ${box}`}>{Array.from({ length: 12 }, (_, i) => (<div key={i} className={`rounded-sm ${i === 5 ? "" : soft}`} style={i === 5 ? { background: accent } : undefined} />))}</div>
+        </div>
+      ) : id.startsWith("store") ? (
+        <div className="mt-4 grid flex-1 grid-cols-4 gap-1.5">
+          {[0, 1, 2, 3].map((i) => (<div key={i} className={`flex flex-col rounded border p-1.5 ${box}`}><div className="flex-1 rounded-sm" style={{ background: `color-mix(in srgb, ${accent} ${20 + i * 12}%, transparent)` }} /><div className={`mt-1 h-1 w-3/4 rounded-sm ${soft}`} /><div className="mt-1 h-1.5 w-1/2 rounded-sm" style={{ background: accent }} /></div>))}
+        </div>
+      ) : (
+        <div className="mt-4 grid flex-1 grid-cols-3 gap-1.5">
+          {[0, 1, 2].map((i) => (<div key={i} className={`rounded border p-2 ${box}`} style={i === 1 ? { borderColor: accent } : undefined}><div className="h-1.5 w-1/2 rounded-sm" style={{ background: accent }} /><div className={`mt-1.5 h-1 rounded-sm ${soft}`} /><div className={`mt-1 h-1 w-2/3 rounded-sm ${soft}`} /></div>))}
+        </div>
+      )}
+    </div>
+  );
+}
+
 /** A tiny drawn picture of each template's layout (no image files needed). */
 function Preview({ template }) {
   const c = template.accent || "#38bdf8";
   const kind = template.id;
+  if (template.type === "site") return <SitePreview id={kind} accent={c} />;
   if (kind === "landing-temp-2") {
     return (
       <div className="h-full w-full bg-[#f4efe6] p-3 text-[#2a2118]">
@@ -87,6 +125,7 @@ function Preview({ template }) {
 }
 
 const HOW = {
+  builder: "You replace the sample text with your own and choose a style. It becomes a finished website you can deploy.",
   wizard: "You pick modules and fill in a form. It becomes a working portal with a database.",
   ai: "You fill in a form with your details. It becomes a finished website you can deploy.",
 };
@@ -103,6 +142,7 @@ export default function TemplateGallery() {
 
   function choose(template) {
     if (template.inputMode === "wizard") navigate(`/portal/new/${template.id}`);
+    else if (template.inputMode === "builder") navigate(`/builder?type=${typeId}&template=${template.id}`);
     else setModalTemplate(template);
   }
 

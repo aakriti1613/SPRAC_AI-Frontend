@@ -16,7 +16,7 @@ export const initialState = {
   styleChoice: "auto", // "auto" lets the planner decide, otherwise a style level id
   manual: false, // true after the config was edited by hand (form or JSON)
   details: null, // the content the user edited by hand (sections, store, booking...), kept when choices change
-  plan: null, // { engine, questions, reuse, fallbackReason }
+  plan: null, // { engine, questions, limits, reuse, fallbackReason }
   signals: null,
   config: null,
   errors: [],
@@ -26,6 +26,8 @@ export const initialState = {
   buildResult: null,
   repo: null,
   deployment: null,
+  progress: "", // what the server is doing while it deploys
+  templateId: null, // set when this site was started from a ready template
   busy: null, // "planning" | "rebuilding" | "building" | "pushing" | "deploying"
   error: "",
 };
@@ -33,6 +35,8 @@ export const initialState = {
 /** A short URL-safe name for the generated project. */
 export function slugify(text, fallback = "my-site") {
   const s = String(text || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "") // Café -> Cafe
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "")
@@ -122,6 +126,24 @@ export function setThemeColor(signals, hex) {
   return next;
 }
 
+/** The choices behind a ready config, so a template can be edited like any other plan. */
+export function signalsFromConfig(options, config) {
+  const type = options?.websiteTypes?.find((w) => w.id === config.websiteType);
+  const on = config.rooms?.enabled || [];
+  return {
+    websiteType: config.websiteType,
+    industry: config.industry || "generic",
+    styleLevel: clampStyle(options, config.websiteType, config.styleLevel),
+    brandName: config.brand.name,
+    moduleIds: (config.modules || []).map((m) => m.id),
+    themeColor: config.theme.primary,
+    components: config.components || {},
+    description: "",
+    enabledOptional: on,
+    disabledOptional: (type?.optionalRooms || []).map((r) => r.id).filter((id) => !on.includes(id)),
+  };
+}
+
 /** Apply what the user chose before planning on top of what the planner decided. */
 export function applyChoices(options, signals, { chosenType, nameChoice, industryChoice, colorChoice } = {}) {
   let s = signals;
@@ -132,14 +154,24 @@ export function applyChoices(options, signals, { chosenType, nameChoice, industr
   return s;
 }
 
+/** Use this component for a room (slug null = let SPARC AI choose again). */
+export function setComponent(signals, room, slug) {
+  const components = { ...(signals.components || {}) };
+  if (slug) components[room] = slug;
+  else delete components[room];
+  return { ...signals, components };
+}
+
+/** A new style brings its own components, so parts picked by hand for the old one are dropped. */
 export function setStyle(options, signals, level) {
-  return { ...signals, styleLevel: clampStyle(options, signals.websiteType, level) };
+  return { ...signals, components: {}, styleLevel: clampStyle(options, signals.websiteType, level) };
 }
 
 export function setWebsiteType(options, signals, websiteType) {
   if (websiteType === signals.websiteType) return signals;
   return {
     ...signals,
+    components: {},
     websiteType,
     styleLevel: clampStyle(options, websiteType, signals.styleLevel),
     // Modules only belong to portals; a portal with none gets the industry's usual ones.
@@ -201,7 +233,7 @@ export const addableModules = (options, signals) => relevantModules(options, sig
 /** Rooms of the composition grouped for display: [{ room, level, slug }] in a stable order. */
 export function pickedRooms(composition) {
   return Object.entries(composition?.picks || {})
-    .map(([room, p]) => ({ room, level: p.level, slug: p.slug, name: p.label?.name || p.slug }))
+    .map(([room, p]) => ({ room, level: p.level, slug: p.slug, name: p.label?.name || p.slug, options: composition.suggestions?.[room] || [] }))
     .sort((a, b) => a.room.localeCompare(b.room));
 }
 
@@ -225,6 +257,7 @@ export function canBuild(state) {
 export function pickDetails(config) {
   const out = {};
   for (const k of ["sections", "store", "booking", "nav", "footer", "meta", "notFound"]) if (config?.[k] !== undefined) out[k] = config[k];
+  if (config?.theme?.mode === "dark") out.themeMode = "dark"; // light is what a rebuild gives anyway
   return out;
 }
 
@@ -237,9 +270,12 @@ export function mergeDetails(config, details) {
   const next = { ...config };
   for (const k of ["store", "booking"]) if (details[k] !== undefined && config[k] !== undefined) next[k] = details[k];
   for (const k of ["nav", "footer", "meta", "notFound"]) if (details[k] !== undefined) next[k] = details[k];
+  if (details.themeMode) next.theme = { ...config.theme, mode: details.themeMode };
   if (details.sections && config.sections) {
     next.sections = { ...config.sections };
     for (const room of Object.keys(config.sections)) if (room in details.sections) next.sections[room] = details.sections[room];
+    // A rebuild has no starter text for these two, so they are not in config.sections.
+    for (const room of ["contact-form", "newsletter"]) if (details.sections[room]) next.sections[room] = details.sections[room];
   }
   return next;
 }
@@ -255,7 +291,9 @@ export function reduce(state, action) {
     case "choice": // { key: "nameChoice" | "industryChoice" | "colorChoice", value }
       return ["nameChoice", "industryChoice", "colorChoice"].includes(action.key) ? { ...state, [action.key]: action.value } : state;
     case "busy":
-      return { ...state, busy: action.value, error: action.value ? "" : state.error };
+      return { ...state, busy: action.value, progress: "", error: action.value ? "" : state.error };
+    case "progress":
+      return { ...state, progress: action.message };
     case "error":
       return { ...state, busy: null, error: action.message };
     case "planned": {
@@ -265,7 +303,7 @@ export function reduce(state, action) {
         step: "plan",
         busy: null,
         error: "",
-        plan: { engine: plan.engine, questions: plan.questions || [], reuse: plan.reuse, fallbackReason: plan.fallbackReason, repaired: plan.repaired },
+        plan: { engine: plan.engine, questions: plan.questions || [], limits: plan.limits || [], reuse: plan.reuse, fallbackReason: plan.fallbackReason, repaired: plan.repaired },
         signals: { ...plan.signals, disabledOptional: [] },
         config: plan.config,
         errors: plan.errors || [],
@@ -279,6 +317,26 @@ export function reduce(state, action) {
         deployment: null,
       };
     }
+    case "template": // a ready template was opened: straight to filling it in
+      return {
+        ...state,
+        step: "plan",
+        busy: null,
+        error: "",
+        templateId: action.id,
+        manual: true,
+        plan: { engine: "template", questions: [], limits: [], reuse: null, fallbackReason: "", repaired: false },
+        signals: action.signals,
+        config: action.config,
+        details: pickDetails(action.config),
+        errors: [],
+        composition: action.composition,
+        lock: action.lock,
+        projectName: slugify(action.config.brand.name),
+        buildResult: null,
+        repo: null,
+        deployment: null,
+      };
     case "edited":
       // The user changed a choice: keep it, drop anything built from the old one.
       return { ...state, signals: action.signals, buildResult: null, repo: null, deployment: null };
@@ -289,7 +347,17 @@ export function reduce(state, action) {
     case "projectName":
       return { ...state, projectName: slugify(action.value, "") };
     case "built":
-      return { ...state, busy: null, error: "", step: "result", buildResult: action.result };
+      return { ...state, busy: null, error: "", step: "result", buildResult: action.result, tests: null };
+    // The browser tests run beside everything else. Each run has an id, so late news from an
+    // earlier build is never shown for the new one.
+    case "testsStarted":
+      return { ...state, tests: { run: action.run, running: true, message: "Starting the browser tests...", done: 0, total: 0, results: [] } };
+    case "testsProgress":
+      if (state.tests?.run !== action.run) return state;
+      return { ...state, tests: { ...state.tests, message: action.event.message || state.tests.message, done: action.event.done ?? state.tests.done, total: action.event.total ?? state.tests.total, results: action.event.restart ? [] : action.event.result ? [...state.tests.results, action.event.result] : state.tests.results } };
+    case "testsDone":
+      if (state.tests?.run !== action.run) return state;
+      return { ...state, tests: { ...state.tests, running: false, ...(action.report || {}), error: action.error || "" } };
     case "pushed":
       return { ...state, busy: null, error: "", repo: action.repo };
     case "deployed":

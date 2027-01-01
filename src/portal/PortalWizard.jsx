@@ -202,7 +202,7 @@ function ProgressOverlay({
                 </div>
               </motion.div>
               <h2 className="mt-4 text-3xl font-bold tracking-tight text-white">
-                Portal Ready!
+                {result.deploymentStatus && result.deploymentStatus !== "READY" ? "Almost ready: still building" : "Portal Ready!"}
               </h2>
               <p className="mt-2 text-sm text-slate-400">
                 Save these credentials now. They will not be shown again.

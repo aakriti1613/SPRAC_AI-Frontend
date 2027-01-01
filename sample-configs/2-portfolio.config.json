@@ -1,0 +1,296 @@
+{
+  "sparcVersion": 1,
+  "websiteType": "portfolio",
+  "styleLevel": "astonishing",
+  "industry": "generic",
+  "brand": {
+    "name": "Aarav Mehta Studio",
+    "logoText": "AM"
+  },
+  "theme": {
+    "primary": "#f97316",
+    "mode": "dark",
+    "radius": "lg",
+    "density": "comfortable",
+    "buttonSize": "md",
+    "font": "system"
+  },
+  "rooms": {
+    "enabled": [
+      "skills",
+      "experience",
+      "services",
+      "stats",
+      "testimonials",
+      "resume-download",
+      "contact-form"
+    ]
+  },
+  "meta": {
+    "title": "Aarav Mehta | Photographer & Filmmaker",
+    "description": "Wedding, travel and brand photography and film, shot with care and told as a story."
+  },
+  "sections": {
+    "hero": {
+      "eyebrow": "Photographer & filmmaker",
+      "title": "Stories you can feel, frame by frame",
+      "highlight": "feel",
+      "subtitle": "Weddings, travel and brand films shot on location across India and beyond, edited to feel like the day itself.",
+      "primaryCta": {
+        "label": "See my work",
+        "href": "#projects"
+      },
+      "secondaryCta": {
+        "label": "Book a shoot",
+        "href": "#contact"
+      }
+    },
+    "about": {
+      "heading": "Hello, I'm Aarav",
+      "body": "I have spent ten years chasing honest light: quiet moments before a wedding, the first hour of sun in the mountains, the proud look of a founder launching a product. I shoot slowly, edit carefully and deliver stories, not just files.",
+      "highlights": [
+        {
+          "value": "10+",
+          "label": "Years behind the lens"
+        },
+        {
+          "value": "220",
+          "label": "Weddings filmed"
+        },
+        {
+          "value": "18",
+          "label": "Countries shot in"
+        }
+      ]
+    },
+    "projects": {
+      "heading": "Selected work",
+      "items": [
+        {
+          "title": "Udaipur Wedding Film",
+          "tags": [
+            "Wedding",
+            "Film"
+          ],
+          "description": "A three-day palace wedding told as a 9-minute film.",
+          "image": "https://picsum.photos/seed/udaipur/900/650",
+          "featured": true
+        },
+        {
+          "title": "Ladakh, Between Mountains",
+          "tags": [
+            "Travel",
+            "Photo"
+          ],
+          "description": "A 14-day photo essay for a travel magazine.",
+          "image": "https://picsum.photos/seed/ladakh/900/650"
+        },
+        {
+          "title": "Brew & Co. Campaign",
+          "tags": [
+            "Brand",
+            "Photo"
+          ],
+          "description": "Product and lifestyle shoot for a coffee brand launch.",
+          "image": "https://picsum.photos/seed/brewco/900/650"
+        },
+        {
+          "title": "Kerala Backwaters",
+          "tags": [
+            "Travel",
+            "Film"
+          ],
+          "description": "A slow travel film shot at dawn on the water.",
+          "image": "https://picsum.photos/seed/kerala/900/650"
+        },
+        {
+          "title": "Nova Fitness Launch",
+          "tags": [
+            "Brand",
+            "Film"
+          ],
+          "description": "A 60-second launch film with real members, not actors.",
+          "image": "https://picsum.photos/seed/novafit/900/650"
+        },
+        {
+          "title": "Jaipur Pre-wedding",
+          "tags": [
+            "Wedding",
+            "Photo"
+          ],
+          "description": "Golden-hour portraits in the old city.",
+          "image": "https://picsum.photos/seed/jaipur/900/650"
+        }
+      ]
+    },
+    "contact": {
+      "heading": "Let's make something",
+      "text": "Tell me about your day or your brand. I reply within one working day.",
+      "availability": "Booking for the next season",
+      "links": [
+        {
+          "type": "email",
+          "label": "hello@aaravmehta.studio",
+          "href": "mailto:hello@aaravmehta.studio"
+        },
+        {
+          "type": "instagram",
+          "label": "@aaravmehta",
+          "href": "https://instagram.com/"
+        }
+      ]
+    },
+    "skills": {
+      "heading": "Craft",
+      "groups": [
+        {
+          "name": "Photography",
+          "items": [
+            "Portraits",
+            "Documentary",
+            "Product",
+            "Drone"
+          ]
+        },
+        {
+          "name": "Film",
+          "items": [
+            "Direction",
+            "Cinematography",
+            "Colour grading",
+            "Sound design"
+          ]
+        },
+        {
+          "name": "Tools",
+          "items": [
+            "Sony FX3",
+            "DaVinci Resolve",
+            "Lightroom",
+            "DJI Mavic"
+          ]
+        }
+      ]
+    },
+    "experience": {
+      "heading": "Journey",
+      "items": [
+        {
+          "title": "Founder and lead filmmaker",
+          "organization": "Aarav Mehta Studio",
+          "period": "2019 to now",
+          "description": "A small team making weddings and brand films.",
+          "bullets": [
+            "220+ weddings filmed",
+            "Work featured in three travel magazines"
+          ]
+        },
+        {
+          "title": "Staff photographer",
+          "organization": "Wanderlust Weekly",
+          "period": "2015 to 2019",
+          "description": "Travel stories from 18 countries."
+        }
+      ]
+    },
+    "education": {
+      "heading": "Education",
+      "items": [
+        {
+          "title": "Degree",
+          "organization": "Institute",
+          "period": "Year"
+        }
+      ]
+    },
+    "services": {
+      "heading": "What I offer",
+      "items": [
+        {
+          "title": "Wedding films",
+          "description": "Full-day coverage and a cinematic highlight film."
+        },
+        {
+          "title": "Travel and editorial",
+          "description": "Photo essays and stories for brands and magazines."
+        },
+        {
+          "title": "Brand campaigns",
+          "description": "Photo and video built around your product and your people."
+        }
+      ]
+    },
+    "stats": {
+      "heading": "In numbers",
+      "items": [
+        {
+          "value": "220+",
+          "label": "Weddings"
+        },
+        {
+          "value": "18",
+          "label": "Countries"
+        },
+        {
+          "value": "4.9",
+          "label": "Average rating"
+        },
+        {
+          "value": "10",
+          "label": "Years"
+        }
+      ]
+    },
+    "testimonials": {
+      "heading": "Kind words",
+      "items": [
+        {
+          "quote": "He made us forget the camera was there, and our film still makes us cry.",
+          "author": "Riya and Kabir",
+          "role": "Wedding, Udaipur"
+        },
+        {
+          "quote": "Our launch film doubled our sign-ups in a month.",
+          "author": "Sana Qureshi",
+          "role": "Founder, Nova Fitness"
+        },
+        {
+          "quote": "Calm on set, quick to deliver, and the colours are unreal.",
+          "author": "Dev Malhotra",
+          "role": "Creative director, Brew & Co."
+        }
+      ]
+    },
+    "resume-download": {
+      "label": "Download my portfolio PDF",
+      "href": "https://example.com/portfolio.pdf",
+      "note": "12 pages, updated this year"
+    },
+    "contact-form": {
+      "heading": "Send a message",
+      "text": "Share the date, place and what you have in mind."
+    }
+  },
+  "nav": {
+    "cta": {
+      "label": "Book a shoot",
+      "href": "#contact"
+    }
+  },
+  "footer": {
+    "text": "Photographs and films that feel like the day did.",
+    "copyright": "© 2026 Aarav Mehta Studio",
+    "socialLinks": [
+      {
+        "type": "instagram",
+        "label": "Instagram",
+        "href": "https://instagram.com/"
+      },
+      {
+        "type": "email",
+        "label": "hello@aaravmehta.studio",
+        "href": "mailto:hello@aaravmehta.studio"
+      }
+    ]
+  }
+}

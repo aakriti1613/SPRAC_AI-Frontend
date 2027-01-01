@@ -1,0 +1,276 @@
+{
+  "sparcVersion": 1,
+  "websiteType": "landing",
+  "styleLevel": "astonishing",
+  "industry": "generic",
+  "brand": {
+    "name": "Flowdesk",
+    "logoText": "FD"
+  },
+  "theme": {
+    "primary": "#6366f1",
+    "mode": "dark",
+    "radius": "lg",
+    "density": "comfortable",
+    "buttonSize": "md",
+    "font": "system"
+  },
+  "rooms": {
+    "enabled": [
+      "about",
+      "stats",
+      "pricing",
+      "testimonials",
+      "faq",
+      "team",
+      "gallery",
+      "cta-banner",
+      "newsletter"
+    ]
+  },
+  "meta": {
+    "title": "Flowdesk | Project management that stays out of your way",
+    "description": "Plan, track and ship work with your team in one calm workspace. Free for small teams."
+  },
+  "nav": {
+    "cta": {
+      "label": "Start free",
+      "href": "#pricing"
+    }
+  },
+  "footer": {
+    "text": "Work, without the noise.",
+    "copyright": "© 2026 Flowdesk Inc.",
+    "socialLinks": [
+      {
+        "type": "twitter",
+        "label": "Twitter",
+        "href": "https://twitter.com/"
+      },
+      {
+        "type": "email",
+        "label": "hello@flowdesk.app",
+        "href": "mailto:hello@flowdesk.app"
+      }
+    ]
+  },
+  "sections": {
+    "hero": {
+      "eyebrow": "Project management, simplified",
+      "title": "Ship work, not status meetings",
+      "highlight": "Ship",
+      "subtitle": "Flowdesk gives your team one calm place to plan, track and finish work. Set up in five minutes.",
+      "primaryCta": {
+        "label": "Start free",
+        "href": "#pricing"
+      },
+      "secondaryCta": {
+        "label": "See how it works",
+        "href": "#about"
+      }
+    },
+    "about": {
+      "heading": "Everything your team needs, nothing it does not",
+      "body": "Boards, timelines and docs live side by side. Everyone sees what is next, who owns it and when it is due, so you spend your day building instead of chasing updates.",
+      "highlights": [
+        {
+          "value": "5 min",
+          "label": "To set up"
+        },
+        {
+          "value": "1",
+          "label": "Place for everything"
+        },
+        {
+          "value": "24/7",
+          "label": "Online"
+        }
+      ]
+    },
+    "services": {
+      "heading": "What you get",
+      "items": [
+        {
+          "title": "Boards",
+          "icon": "LayoutDashboard",
+          "description": "Drag cards from idea to done. See what is next at a glance."
+        },
+        {
+          "title": "Timelines",
+          "icon": "CalendarRange",
+          "description": "Plan launches and see how delays ripple through the work."
+        },
+        {
+          "title": "Docs",
+          "icon": "FileText",
+          "description": "Write specs next to the tasks they belong to."
+        },
+        {
+          "title": "Integrations",
+          "icon": "Plug",
+          "description": "Connect Slack, GitHub, Google Drive and 40 more tools."
+        }
+      ]
+    },
+    "stats": {
+      "heading": "In numbers",
+      "items": [
+        {
+          "value": "00+",
+          "label": "Your customers"
+        },
+        {
+          "value": "00%",
+          "label": "Your best result"
+        },
+        {
+          "value": "0.0/5",
+          "label": "Your rating"
+        }
+      ]
+    },
+    "pricing": {
+      "heading": "Simple, fair pricing",
+      "plans": [
+        {
+          "name": "Starter",
+          "price": "0",
+          "period": "month",
+          "features": [
+            "Up to 5 people",
+            "3 boards",
+            "Basic timelines"
+          ],
+          "cta": {
+            "label": "Start free",
+            "href": "#newsletter"
+          }
+        },
+        {
+          "name": "Team",
+          "price": "499",
+          "period": "user / month",
+          "highlighted": true,
+          "features": [
+            "Unlimited boards",
+            "Timelines and docs",
+            "Integrations",
+            "Priority support"
+          ],
+          "cta": {
+            "label": "Try Team free",
+            "href": "#newsletter"
+          }
+        },
+        {
+          "name": "Business",
+          "price": "999",
+          "period": "user / month",
+          "features": [
+            "Everything in Team",
+            "Single sign-on",
+            "Audit log",
+            "Dedicated manager"
+          ],
+          "cta": {
+            "label": "Talk to sales",
+            "href": "#newsletter"
+          }
+        }
+      ]
+    },
+    "testimonials": {
+      "heading": "Teams love it",
+      "items": [
+        {
+          "quote": "Paste a real review from a customer here.",
+          "author": "Customer name",
+          "role": "Where they are from"
+        },
+        {
+          "quote": "Paste a real review from a customer here.",
+          "author": "Customer name",
+          "role": "Where they are from"
+        },
+        {
+          "quote": "Paste a real review from a customer here.",
+          "author": "Customer name",
+          "role": "Where they are from"
+        }
+      ]
+    },
+    "faq": {
+      "heading": "Questions, answered",
+      "items": [
+        {
+          "question": "Is there a free plan?",
+          "answer": "Yes. Starter is free for up to 5 people, forever."
+        },
+        {
+          "question": "Can I import from other tools?",
+          "answer": "Yes. Import from CSV, Trello and Jira in a few clicks."
+        },
+        {
+          "question": "Is my data safe?",
+          "answer": "Data is encrypted and backed up daily."
+        }
+      ]
+    },
+    "team": {
+      "heading": "The people behind it",
+      "members": [
+        {
+          "name": "Aditi Rao",
+          "role": "Co-founder, CEO",
+          "photo": "https://picsum.photos/seed/aditirao/600/600"
+        },
+        {
+          "name": "Karan Bhatia",
+          "role": "Co-founder, CTO",
+          "photo": "https://picsum.photos/seed/karanb/600/600"
+        },
+        {
+          "name": "Maya Iyer",
+          "role": "Head of Design",
+          "photo": "https://picsum.photos/seed/mayaiyer/600/600"
+        }
+      ]
+    },
+    "gallery": {
+      "heading": "Flowdesk in action",
+      "images": [
+        {
+          "src": "https://picsum.photos/seed/fd-board/900/600",
+          "alt": "A project board with colourful cards",
+          "caption": "Boards"
+        },
+        {
+          "src": "https://picsum.photos/seed/fd-timeline/900/600",
+          "alt": "A timeline view of a project",
+          "caption": "Timelines"
+        },
+        {
+          "src": "https://picsum.photos/seed/fd-docs/900/600",
+          "alt": "A shared document",
+          "caption": "Docs"
+        }
+      ]
+    },
+    "cta-banner": {
+      "title": "Ready to ship calmer?",
+      "subtitle": "Free to start. No card needed.",
+      "cta": {
+        "label": "Start free",
+        "href": "#pricing"
+      }
+    },
+    "newsletter": {
+      "heading": "Get product news",
+      "text": "One short email a month. No spam."
+    },
+    "contact-form": {
+      "heading": "Talk to us",
+      "text": "Questions about plans or a demo? We reply within a day."
+    }
+  }
+}

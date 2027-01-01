@@ -1484,7 +1484,7 @@ function SuccessScreen({
         <div className="rounded-lg border border-amber-400/30 bg-amber-500/10 p-4 text-sm">
           <div className="mb-1 flex items-center gap-2 font-semibold text-amber-200">
             <Rocket className="h-4 w-4" />
-            Deployed to Vercel ({deployResult.status})
+            {deployResult.status === "READY" ? "Your website is live" : "Vercel is still building it. Open the link in a minute."}
           </div>
           <a
             href={deployResult.deploymentUrl}

@@ -71,10 +71,10 @@ export function Hint({ children }) {
 }
 
 /** Step bar: 1 Describe, 2 Review, 3 Build. */
-export function StepBar({ step }) {
+export function StepBar({ step, fromTemplate = false }) {
   const items = [
-    ["describe", "Describe"],
-    ["plan", "Review"],
+    ["describe", fromTemplate ? "Template" : "Describe"],
+    ["plan", fromTemplate ? "Fill in" : "Review"],
     ["result", "Build"],
   ];
   const current = items.findIndex(([id]) => id === step);

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowLeft, ArrowRight, HelpCircle } from "lucide-react";
+import { AlertTriangle, ArrowLeft, ArrowRight, HelpCircle } from "lucide-react";
 import ModulePicker from "../shared/ModulePicker";
 import { hasContentForm } from "../forms/siteDefs";
 import DetailsForm from "./DetailsForm";
@@ -25,7 +25,7 @@ import {
 import { Badge, ErrorBox, Hint, Section, Spinner, card, ghostBtn, inputCls, label, primaryBtn } from "./ui";
 
 const LEVEL_TONE = { basic: "slate", good: "sky", amazing: "green", astonishing: "amber" };
-const ENGINE_TEXT = { gemini: "Planned with AI (Gemini)", "offline-rules": "Planned with built-in rules", "offline-rules+gemini-embed": "Planned with built-in rules" };
+const ENGINE_TEXT = { template: "Started from a template", gemini: "Planned with AI (Gemini)", "rules+gemini": "Planned with built-in rules and AI (Gemini)", "offline-rules": "Planned with built-in rules", "offline-rules+gemini-embed": "Planned with built-in rules" };
 
 function BrandField({ value, onCommit }) {
   const [text, setText] = useState(value);
@@ -89,7 +89,14 @@ function JsonEditor({ config, manual, onApply }) {
   );
 }
 
-export default function StepPlan({ state, options, dispatch, onEdit, onReplan, onManualApply, onDetailsApply }) {
+/** "amazing/gradient-tile" -> "Gradient tile"; the usual one is called "Standard". */
+function partName(option) {
+  const id = option.slug.split("/")[2];
+  const text = id === "sparc" ? "standard" : id.replace(/-/g, " ");
+  return text[0].toUpperCase() + text.slice(1);
+}
+
+export default function StepPlan({ state, options, dispatch, onEdit, onPickComponent, onReplan, onManualApply, onDetailsApply }) {
   const { signals, config, plan } = state;
   const type = options?.websiteTypes?.find((w) => w.id === signals.websiteType);
   const levels = allowedStyles(options, signals.websiteType);
@@ -128,6 +135,20 @@ export default function StepPlan({ state, options, dispatch, onEdit, onReplan, o
         </p>
         {plan.fallbackReason && <p className="mt-1 text-xs text-amber-300">{plan.fallbackReason}</p>}
       </div>
+
+      {plan.limits?.length > 0 && (
+        <div className="rounded-xl border border-rose-400/40 bg-rose-400/[0.08] p-5" role="alert" data-testid="plan-limits">
+          <p className="flex items-center gap-2 text-sm font-semibold text-rose-100">
+            <AlertTriangle className="h-4 w-4 shrink-0" /> SPARC AI cannot build everything you asked for
+          </p>
+          <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-rose-100/90">
+            {plan.limits.map((l) => (
+              <li key={l.id}>Not possible: {l.what}.</li>
+            ))}
+          </ul>
+          <p className="mt-2 text-sm text-slate-200">The plan below is only the closest website it can make: {typeName(options, signals.websiteType).toLowerCase()}. You can still use it, change it, or go back and describe something else.</p>
+        </div>
+      )}
 
       {plan.questions.length > 0 && (
         <div className="rounded-xl border border-amber-400/30 bg-amber-400/[0.07] p-5" role="note">
@@ -280,12 +301,28 @@ export default function StepPlan({ state, options, dispatch, onEdit, onReplan, o
             {rooms.map((r) => (
               <li key={r.room} className="flex items-center justify-between gap-2 text-sm">
                 <span className="text-slate-400">{r.room.replace(/-/g, " ")}</span>
-                <Badge tone={LEVEL_TONE[r.level] || "slate"}>{r.level}</Badge>
+                {r.options.length > 1 ? (
+                  <select
+                    aria-label={`Component for ${r.room.replace(/-/g, " ")}`}
+                    className="max-w-[11rem] rounded-md border border-white/[0.12] bg-[#0b1120] px-2 py-1 text-xs text-slate-100"
+                    value={r.slug}
+                    disabled={rebuilding}
+                    onChange={(e) => onPickComponent(r.room, r.options.find((o) => o.slug === e.target.value), r.level)}
+                  >
+                    {r.options.map((o) => (
+                      <option key={o.slug} value={o.slug}>
+                        {partName(o)}
+                      </option>
+                    ))}
+                  </select>
+                ) : (
+                  <Badge tone={LEVEL_TONE[r.level] || "slate"}>{r.level}</Badge>
+                )}
               </li>
             ))}
           </ul>
         )}
-        <Hint>Only verified components are used. If a part has no version at your style, the closest simpler style is used.</Hint>
+        <Hint>Only verified components are used. If a part has no version at your style, the closest simpler style is used. Where there is a list, you can pick another part.</Hint>
       </Section>
 
       {/* Manual JSON */}
@@ -297,12 +334,16 @@ export default function StepPlan({ state, options, dispatch, onEdit, onReplan, o
       <ErrorBox message={state.error} />
 
       <div className="flex flex-wrap items-center gap-3 pt-1">
-        <button type="button" className={ghostBtn} onClick={() => dispatch({ type: "goto", step: "describe" })}>
-          <ArrowLeft className="h-4 w-4" /> Edit description
-        </button>
-        <button type="button" className={ghostBtn} onClick={onReplan} disabled={Boolean(state.busy)}>
-          Plan again
-        </button>
+        {!state.templateId && (
+          <>
+            <button type="button" className={ghostBtn} onClick={() => dispatch({ type: "goto", step: "describe" })}>
+              <ArrowLeft className="h-4 w-4" /> Edit description
+            </button>
+            <button type="button" className={ghostBtn} onClick={onReplan} disabled={Boolean(state.busy)}>
+              Plan again
+            </button>
+          </>
+        )}
         <button type="button" className={`${primaryBtn} ml-auto`} disabled={!canBuild(state)} onClick={() => dispatch({ type: "goto", step: "result" })}>
           Looks good, continue <ArrowRight className="h-4 w-4" />
         </button>
